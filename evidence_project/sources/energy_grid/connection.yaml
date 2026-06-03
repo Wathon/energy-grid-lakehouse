@@ -1,0 +1,8 @@
+# Evidence DuckDB source. DuckDB is created in-process; the httpfs + S3 settings
+# below (sent as init statements) point it at MinIO so every query reads the
+# Gold Parquet the dbt marts wrote. Same engine, same credentials as the rest
+# of the lakehouse — Evidence just reads the files in place.
+name: energy_grid
+type: duckdb
+options:
+  filename: ":memory:"

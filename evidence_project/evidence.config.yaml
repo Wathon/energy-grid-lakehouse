@@ -1,0 +1,19 @@
+appearance:
+  default: system
+  switcher: true
+
+theme:
+  colors:
+    primary:
+      light: "#16a34a"
+      dark: "#4ade80"
+    accent:
+      light: "#236aa4"
+      dark: "#71b9f4"
+
+plugins:
+  components:
+    "@evidence-dev/core-components": {}
+  datasources:
+    # DuckDB is the only datasource we need — it reads the Gold Parquet from MinIO.
+    "@evidence-dev/duckdb": {}

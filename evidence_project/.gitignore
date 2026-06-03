@@ -1,0 +1,9 @@
+node_modules/
+.evidence/
+build/
+.svelte-kit/
+static/data/
+*.options.yaml
+*.duckdb
+.env
+.DS_Store
