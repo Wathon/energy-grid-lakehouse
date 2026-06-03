@@ -1,0 +1,28 @@
+version: 2
+
+# ── Bronze layer ────────────────────────────────────────────────────────────
+# These "sources" are NOT tables in DuckDB — they are globs of Parquet files
+# that Dagster's ingestion assets land in MinIO. dbt-duckdb's `external_location`
+# meta tells DuckDB to read them in place via read_parquet(...). Hive-style
+# `dt=YYYY-MM-DD` partition folders are decoded into a `dt` column.
+#
+# The `meta.dagster.asset_key` keys MUST match the asset keys produced by the
+# Dagster Bronze assets (key_prefix=["bronze"]). That is what stitches the dbt
+# lineage onto the ingestion lineage into one continuous DAG in the Dagster UI.
+sources:
+  - name: bronze
+    description: "Raw National Grid ESO data landed as Parquet in MinIO by Dagster."
+    tables:
+      - name: carbon_intensity
+        description: "Per-settlement-period (30 min) carbon intensity: forecast, actual, index."
+        meta:
+          external_location: "read_parquet('s3://{{ env_var('MINIO_BUCKET', 'energy-lakehouse') }}/bronze/carbon_intensity/**/*.parquet', hive_partitioning = true, union_by_name = true)"
+          dagster:
+            asset_key: ["bronze", "carbon_intensity"]
+
+      - name: generation_mix
+        description: "Per-settlement-period generation mix, one row per fuel (long format)."
+        meta:
+          external_location: "read_parquet('s3://{{ env_var('MINIO_BUCKET', 'energy-lakehouse') }}/bronze/generation_mix/**/*.parquet', hive_partitioning = true, union_by_name = true)"
+          dagster:
+            asset_key: ["bronze", "generation_mix"]

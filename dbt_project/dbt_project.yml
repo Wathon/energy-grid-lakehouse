@@ -1,0 +1,35 @@
+name: "energy_grid_lakehouse"
+version: "1.0.0"
+config-version: 2
+
+# Profile lives in this same directory (profiles.yml) — see that file for the
+# DuckDB + MinIO/S3 connection. Dagster sets DBT_PROFILES_DIR to here.
+profile: "energy_grid_lakehouse"
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# ── Medallion materialization strategy ──────────────────────────────────────
+# Silver (staging) + Gold (marts): both EXTERNAL parquet written back to MinIO
+# (s3://.../silver/... and s3://.../gold/...), so every medallion layer is a set
+# of physical objects in the lakehouse and queryable as files. Each model sets
+# its own `location` in its config() block.
+# (Prefer no data duplication? Switch staging back to `+materialized: view` and
+#  drop the `location` from the two stg_*.sql config blocks.)
+models:
+  energy_grid_lakehouse:
+    staging:
+      +materialized: external
+      +schema: silver
+    marts:
+      +materialized: external
+      +schema: gold

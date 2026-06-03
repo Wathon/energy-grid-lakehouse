@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: fact_hourly_carbon_intensity
+    description: >
+      Gold analytical fact (one row per hour) joining grid carbon intensity to
+      the generation mix. Stored as Parquet in MinIO (s3://.../gold/) and queried
+      directly by Evidence.dev.
+    columns:
+      - name: hour_start
+        description: "Hour bucket (UTC)."
+        data_tests: [not_null, unique]
+      - name: avg_actual_intensity
+        description: "Mean measured carbon intensity for the hour (gCO2/kWh)."
+      - name: avg_forecast_intensity
+        description: "Mean forecast carbon intensity for the hour (gCO2/kWh)."
+      - name: renewable_pct
+        description: "Mean share of generation from wind/solar/hydro (%)."
+      - name: low_carbon_pct
+        description: "Mean share from renewables + nuclear + biomass (%)."
+      - name: fossil_pct
+        description: "Mean share from coal/gas/oil (%)."

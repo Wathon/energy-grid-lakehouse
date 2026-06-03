@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_carbon_intensity
+    description: "Cleaned, de-duplicated carbon intensity, one row per 30-min settlement period."
+    columns:
+      - name: period_start
+        description: "Settlement period start (UTC)."
+        data_tests: [not_null, unique]
+      - name: actual_gco2_per_kwh
+        description: "Measured grid carbon intensity in gCO2/kWh (null until settled)."
+      - name: forecast_gco2_per_kwh
+        description: "Forecast grid carbon intensity in gCO2/kWh."
+      - name: intensity_index
+        description: "ESO categorical band: very low / low / moderate / high / very high."
+
+  - name: stg_generation_mix
+    description: "Cleaned generation mix in long format, one row per fuel per settlement period."
+    columns:
+      - name: period_start
+        description: "Settlement period start (UTC)."
+        data_tests:
+          - not_null
+      - name: fuel
+        description: "Fuel/source name (wind, solar, gas, nuclear, ...)."
+      - name: generation_pct
+        description: "Share of generation from this fuel in this period (0-100)."
+      - name: fuel_category
+        description: "Carbon-oriented grouping: renewable / nuclear / biomass / fossil / other."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["renewable", "nuclear", "biomass", "fossil", "other"]

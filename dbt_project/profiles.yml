@@ -1,0 +1,29 @@
+# ──────────────────────────────────────────────────────────────────────────
+# dbt-duckdb profile. DuckDB is the engine; MinIO (S3) is the storage.
+# The `httpfs` extension + s3_* settings let DuckDB read Bronze Parquet and
+# write Gold Parquet straight to MinIO — the exact same credential story
+# Dagster's ingestion assets use. Everything is driven by env vars (.env).
+# ──────────────────────────────────────────────────────────────────────────
+energy_grid_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Ephemeral by default: the catalog is rebuilt each run and ALL data lives
+      # in MinIO (Bronze read from S3, Gold written to S3). A single `dbt build`
+      # creates the Silver views and Gold mart in one in-memory session, so
+      # nothing needs to persist locally. Set DUCKDB_PATH to a file if you want a
+      # durable catalog (e.g. to materialize a single model in isolation).
+      path: "{{ env_var('DUCKDB_PATH', ':memory:') }}"
+      threads: 4
+      extensions:
+        - httpfs
+        - parquet
+      settings:
+        s3_region: "{{ env_var('AWS_REGION', 'us-east-1') }}"
+        s3_endpoint: "{{ env_var('MINIO_ENDPOINT', 'localhost:9000') }}"
+        s3_access_key_id: "{{ env_var('MINIO_ACCESS_KEY', 'minioadmin') }}"
+        s3_secret_access_key: "{{ env_var('MINIO_SECRET_KEY', 'minioadmin') }}"
+        # MinIO is plain HTTP on localhost and needs path-style addressing.
+        s3_use_ssl: "{{ env_var('MINIO_USE_SSL', 'false') }}"
+        s3_url_style: "{{ env_var('S3_URL_STYLE', 'path') }}"
