@@ -66,6 +66,14 @@ The data undergoes three distinct stages of transformation to ensure accuracy an
 2.  **Silver (Cleaned Layer):** Utilizing **dbt**, the raw data is cast to appropriate types, de-duplicated, and categorized. The generation mix is specifically tagged into categories such as **Renewable**, **Nuclear**, **Biomass**, and **Fossil** to facilitate high-level analysis.
 3.  **Gold (Analytical Layer):** The final `fact_hourly_carbon_intensity` mart joins carbon intensity metrics with the generation mix. This layer is materialized as external Parquet files in MinIO, optimized for high-speed concurrent access by the visualization layer.
 
+## 📊 Dashboard
+
+The Gold layer powers an [Evidence.dev](https://evidence.dev/) dashboard that reads `fact_hourly_carbon_intensity` straight from MinIO via DuckDB — tracking grid carbon intensity against the renewable generation mix across the full ingested window. *(Rendered from a live run over ~5 months of data; [full PDF](docs/dashboard.pdf).)*
+
+<p align="center">
+  <img src="docs/dashboard.png" alt="GB Energy Grid Decarbonisation Dashboard: carbon intensity trend (actual vs forecast), carbon-vs-renewables comparison, renewable-share scatter, and hourly detail table" width="880">
+</p>
+
 ## Project Structure
 
 The repository is organized into modular components, allowing each tool to operate within its own specialized environment while sharing a unified configuration.
