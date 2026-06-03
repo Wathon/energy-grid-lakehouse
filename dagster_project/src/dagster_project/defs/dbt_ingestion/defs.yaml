@@ -1,0 +1,16 @@
+type: dagster_dbt.DbtProjectComponent
+
+# Custom template var (template_vars.py) builds an eager condition WITHOUT the
+# "all upstream partitions present" guard — needed because the Bronze source is
+# daily-partitioned and always has a freshly-missing latest day, which would
+# otherwise block the (unpartitioned) dbt models forever.
+template_vars_module: .template_vars
+
+attributes:
+  project: '{{ context.project_root }}/../dbt_project'
+  # Declarative automation: every dbt model (Silver + Gold) materializes when its
+  # upstream updates. Silver follows the Bronze ingestion, Gold follows Silver —
+  # lineage-driven, no cron. (Requires the `default_automation_condition_sensor`
+  # to be ON: Automation tab in the UI.)
+  translation:
+    automation_condition: "{{ eager_allow_missing }}"
