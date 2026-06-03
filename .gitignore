@@ -1,0 +1,38 @@
+# Secrets & local env
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Dagster local state
+dagster_project/.dagster_home/
+*dagster_home*/
+.tmp_dagster_home*/
+tmp*/
+*.tmp
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+.user.yml
+
+# DuckDB catalogs / local data
+data/
+*.duckdb
+*.duckdb.wal
+
+# Evidence / Node
+node_modules/
+evidence_project/.evidence/
+evidence_project/build/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
