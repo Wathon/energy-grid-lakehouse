@@ -52,6 +52,12 @@ graph TD
     style Storage fill:#f9f9f9,stroke:#333,stroke-width:2px
 ```
 
+The live **Software-Defined Asset lineage**, exported from the Dagster UI —
+Bronze ingestion fuses directly into the dbt Silver/Gold models, with dbt tests
+attached as asset checks:
+
+![Dagster global asset lineage: bronze → silver → gold](docs/global_asset_lineage.svg)
+
 ### The Medallion Journey
 
 The data undergoes three distinct stages of transformation to ensure accuracy and performance:
