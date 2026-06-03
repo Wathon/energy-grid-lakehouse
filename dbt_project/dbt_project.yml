@@ -30,6 +30,14 @@ models:
     staging:
       +materialized: external
       +schema: silver
+      # dagster-dbt reads meta.dagster.group → puts these assets in the "silver"
+      # group in the Dagster UI (alongside the "bronze" and "gold" groups).
+      +meta:
+        dagster:
+          group: silver
     marts:
       +materialized: external
       +schema: gold
+      +meta:
+        dagster:
+          group: gold
