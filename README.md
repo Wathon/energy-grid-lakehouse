@@ -129,6 +129,13 @@ A critical design choice in this project is the use of **DuckDB** as the primary
 ### Observability and Testing
 Data quality is enforced through **dbt tests** (e.g., `unique`, `not_null`, `accepted_values`), which are automatically surfaced as **Asset Checks** within the Dagster UI. This integration ensures that any data quality issues are immediately visible in the orchestration layer, preventing downstream analytical errors [2] [4].
 
+### dbt Documentation
+Beyond the Dagster lineage, `dbt docs generate` builds a documentation site for the transformation layer — every model's description, column-level docs, tests, dependencies, and compiled SQL, plus an interactive lineage DAG. Serve it locally with `make dbt-docs` (→ http://localhost:8080):
+
+<p align="center">
+  <img src="docs/dbt_docs.png" alt="dbt documentation for the fact_hourly_carbon_intensity model: description, columns, tests, and Dagster group metadata" width="880">
+</p>
+
 ## References
 
 [1] National Grid ESO. (n.d.). *Carbon Intensity API Statistics*. Retrieved from https://carbonintensity.org.uk/

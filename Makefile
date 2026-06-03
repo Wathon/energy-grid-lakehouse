@@ -18,7 +18,7 @@ TO   ?= 2026-05-07
 DBT := uv run --directory $(DAGSTER_DIR) dbt
 DG  := uv run --directory $(DAGSTER_DIR) dg
 
-.PHONY: help setup minio-up minio-down minio-logs ingest transform build dev \
+.PHONY: help setup minio-up minio-down minio-logs ingest transform build dbt-docs dev \
         evidence-install evidence pipeline check clean nuke
 
 help: ## Show this help
@@ -58,6 +58,10 @@ transform: ## Silver + Gold: run the dbt models through Dagster
 
 build: ## Run the dbt project directly (standalone dbt build)
 	$(DBT) build --project-dir $(DBT_DIR) --profiles-dir $(DBT_DIR)
+
+dbt-docs: ## Generate + serve dbt documentation (model docs, tests, lineage) at :8080
+	$(DBT) docs generate --project-dir $(DBT_DIR) --profiles-dir $(DBT_DIR)
+	$(DBT) docs serve --project-dir $(DBT_DIR) --profiles-dir $(DBT_DIR) --port 8080
 
 pipeline: minio-up ingest transform ## Full run: MinIO + Bronze + Silver/Gold
 
